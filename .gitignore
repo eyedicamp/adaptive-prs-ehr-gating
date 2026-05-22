@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Environments
+.env
+.env.*
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Model artifacts
+*.ckpt
+*.pt
+*.pth
+*.joblib
+*.pkl
+*.pickle
+
+# Arrays and tables
+*.npy
+*.npz
+*.parquet
+*.feather
+
+# Controlled-access / participant-level data
+derived_data/
+private_data/
+ukb/
+ukbiobank/
+inputs/
+outputs/runs/
+preds/
+**/pred_*.csv
+**/*_eids.csv
+**/*_eids_labels.csv
+**/endpoint_labels_master.csv
+**/ehr_label_*.csv
+**/multi_prs.csv
+
+# Secrets
+*.pem
+*.key
+credentials*
+token*
+secret*
+

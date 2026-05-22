@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the associated paper."
+title: "adaptive-prs-ehr-gating"
+version: "0.1.0"
+date-released: 2026-05-21
+authors:
+  - family-names: "Shin"
+    given-names: "Seungyun"
+  - family-names: "Lee"
+    given-names: "Hyewon"
+  - family-names: "Song"
+    given-names: "Giltae"
+preferred-citation:
+  type: article
+  title: "Adaptive gating of polygenic risk scores with electronic health records for 5-year cardiovascular disease risk prediction in the UK Biobank"
+  authors:
+    - family-names: "Shin"
+      given-names: "Seungyun"
+    - family-names: "Lee"
+      given-names: "Hyewon"
+    - family-names: "Song"
+      given-names: "Giltae"
+  year: 2026
+

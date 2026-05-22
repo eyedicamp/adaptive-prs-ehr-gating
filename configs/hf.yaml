@@ -1,0 +1,55 @@
+run_name: "ascvd5y_hf_release"
+
+data:
+  ehr_csv: "/path/to/ukbiobank/derived/endpoints/hf/ehr_label_hf_5y.csv"
+  multi_prs_csv: "/path/to/ukbiobank/derived/prs/multi_prs.csv"
+  splits_dir: "/path/to/ukbiobank/derived/endpoints/hf/splits"
+  id_col: "eid"
+  label_col: "label_hf_5y"
+
+  prs_cols:
+    - "p26227"
+    - "p26223"
+    - "p26248"
+    - "p26212"
+    - "p26244"
+    - "p26250"
+    - "p26242"
+    - "p26285"
+    - "p26216"
+    - "p26238"
+    - "p26289"
+
+  drop_from_ehr:
+    - "PGS005091_score"
+    - "PGS005091_z"
+
+training:
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  use_cuda: true
+
+  lr:
+    max_iter: 2000
+    C: 1.0
+    class_weight: "balanced"
+    solver: "saga"
+    tol: 5.0e-3
+
+  torch:
+    epochs: 50
+    batch_size: 1024
+    lr: 3.0e-4
+    weight_decay: 1.0e-4
+    patience: 8
+    num_workers: 0
+    fp16: false
+    ehr_hidden: [256, 128]
+    prs_hidden: [64]
+    fusion_hidden: [128, 64]
+    dropout: 0.1
+
+eval:
+  topk_percents: [0.1, 0.5, 1, 2, 5, 10, 20]
+  n_bootstrap: 5000
+  ece_bins: 15
+
